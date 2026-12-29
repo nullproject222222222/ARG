@@ -1,0 +1,15 @@
+:root { --bg:#07130f; --fg:#b8f2d0; --dim:#5f8f78; --warn:#ffcf5c; --err:#ff6b6b; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; background:var(--bg); color:var(--fg); font:16px/1.5 "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+#screen { height:100%; overflow-y:auto; padding:20px; text-shadow:0 0 6px rgba(184,242,208,.45); }
+#out div { white-space:pre-wrap; overflow-wrap:anywhere; min-height:1.5em; }
+.dim { color:var(--dim); } .warn { color:var(--warn); } .err { color:var(--err); }
+#line { display:flex; gap:1ch; }
+#line.busy { opacity:0; }
+#in { flex:1; min-width:0; background:none; border:0; outline:0; color:inherit; font:inherit; text-shadow:inherit; caret-color:var(--fg); }
+body::after { content:""; position:fixed; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.25) 2px 4px),
+             radial-gradient(transparent 60%, rgba(0,0,0,.6)); }
+.glitch { animation:glitch .4s steps(2) 3; }
+@keyframes glitch { 25% { transform:translateX(-8px); filter:hue-rotate(90deg); } 75% { transform:translateX(8px) skewX(4deg); filter:invert(1); } }
+@media (prefers-reduced-motion:reduce) { .glitch { animation:none; } }
